@@ -290,9 +290,11 @@ export const leaders: Leader[] = [
   {
     name: "Henry Yang",
     role: "Secretary",
-    school: "",
+    school: "Upper Dublin High School · Class of 2027",
     initials: "HY",
-    bio: "",
+    bio: "My name is Henry, I've been a member of SJF for 3 years. I enjoy running, drawing, and reading.",
+    photo: "/photo/HenryYang.jpeg",
+    photoAlt: "Henry Yang portrait",
   },
   {
     name: "Jiahong Gao",
