@@ -265,9 +265,11 @@ export const leaders: Leader[] = [
   {
     name: "Richard Wan",
     role: "Co-President",
-    school: "Central Bucks High School · Class of 2027",
+    school: "Central Bucks East High School · Class of 2027",
     initials: "RW",
-    bio: "",
+    bio: "Heyo! I'm Richard, and I love reading, writing, drawing - creating anything, really - and of course, hamsters! I've been apart of the Super Joey Foundation since its founding in 2019, initially adopting the role of Art Director and now for the past two years as co-president. Across 7 years I've helped with fundraising, outreach, advertising, organizing, and running events. Super Joey has changed my life, and it's through both this organization and the community of amazing volunteers that I've learned how to contribute to greater causes, lead and support others, and come into my own as an adult. I hope anyone interested in volunteering can join us as well!",
+    photo: "/photo/RichardWan.png",
+    photoAlt: "Richard Wan portrait",
   },
   {
     name: "Ellen Zhou",
