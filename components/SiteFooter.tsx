@@ -55,15 +55,15 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/donate" className="inline-flex items-center gap-2 hover:text-ribbon">
-                <SiteIcon name="donate" className="h-4 w-4" />
-                Donate
-              </Link>
-            </li>
-            <li>
               <Link href="/contact" className="inline-flex items-center gap-2 hover:text-ribbon">
                 <SiteIcon name="contact" className="h-4 w-4" />
                 Contact
+              </Link>
+            </li>
+            <li>
+              <Link href="/donate" className="inline-flex items-center gap-2 hover:text-ribbon">
+                <SiteIcon name="donate" className="h-4 w-4" />
+                Donate
               </Link>
             </li>
           </ul>
