@@ -357,21 +357,21 @@ export const waysToHelp = [
 
 export const facts = [
   {
-    value: "14,910",
-    text: "Estimated U.S. cancer diagnoses in 2024 among children and adolescents ages 0 to 19.",
+    value: "15,340",
+    text: "Estimated U.S. cancer diagnoses in 2026 among children and adolescents ages 0 to 19.",
   },
   {
-    value: "1,590",
-    text: "Estimated deaths from the disease in that same age group in 2024.",
+    value: "1,820",
+    text: "Estimated cancer deaths in 2026 among children and adolescents ages 0 to 19.",
   },
   {
-    value: "After infancy",
-    text: "Among children in the United States, cancer is the leading cause of death by disease after infancy.",
+    value: "~85–87%",
+    text: "Estimated 5-year relative survival rate for children and adolescents ages 0 to 19.",
   },
 ];
 
 export const survivalNote =
-  "For children and adolescents diagnosed in 2013–2019, five-year survival was about 83% to 88%, depending on age. That progress is real, and treatment can still stretch on for a long time, disrupting school, work, and everyday family life.";
+  "By age group, the 5-year relative survival estimates are 86% for children ages 0–14 and 88% for adolescents ages 15–19. These population-level measures do not capture each family’s experience; treatment can still stretch on for a long time, disrupting school, work, and everyday family life.";
 
 export const joinInterests = [
   "Serve with Love",
