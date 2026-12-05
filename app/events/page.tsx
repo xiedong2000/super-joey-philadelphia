@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExpandableImage } from "@/components/ExpandableImage";
 import { PageIntro } from "@/components/PageIntro";
-import { activities, upcoming, videos } from "@/lib/content";
+import { activities, recentEvents, upcoming, videos } from "@/lib/content";
 import { VideoGrid } from "@/components/VideoCard";
 
 export const metadata: Metadata = {
@@ -25,13 +25,62 @@ export default function EventsPage() {
         <p>
           The yearly calendar is Serve with Love, the Charity Tennis Tournament,
           the Charity Concert, the July 4th Charity Sale, and Father’s Day Team
-          Building. Confirmed dates appear first. Past videos from the chapter
-          are below.
+          Building. Our latest event appears first, followed by upcoming dates
+          and videos from the chapter.
         </p>
       </PageIntro>
 
       <div className="mx-auto w-full max-w-6xl px-5 py-14">
-        <section>
+        {recentEvents.length > 0 ? (
+          <section>
+            <h2 className="font-serif text-3xl text-navy">Recently completed</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {recentEvents.map((event) => (
+                <li
+                  key={`${event.title}-${event.when}`}
+                  className="overflow-hidden rounded-3xl border border-line bg-card"
+                >
+                  {event.instagramPostId ? (
+                    <div className="aspect-[9/16] bg-navy">
+                      <iframe
+                        className="h-full w-full border-0"
+                        src={`https://www.instagram.com/p/${event.instagramPostId}/embed/`}
+                        title={`${event.title} video from Super Joey Foundation HQ on Instagram`}
+                        loading="lazy"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allow="encrypted-media; picture-in-picture; web-share"
+                        allowFullScreen
+                      />
+                    </div>
+                  ) : null}
+                  <div className="p-6">
+                    <p className="text-sm font-semibold text-gold-deep">{event.when}</p>
+                    <h3 className="mt-2 font-serif text-2xl text-navy">{event.title}</h3>
+                    <p className="mt-2 text-sm font-semibold text-navy">{event.where}</p>
+                    <p className="mt-3 leading-7 text-muted">{event.detail}</p>
+                    {event.instagramPostId ? (
+                      <div className="mt-4">
+                        <a
+                          className="font-semibold text-gold-deep underline decoration-ribbon underline-offset-4"
+                          href={`https://www.instagram.com/p/${event.instagramPostId}/`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Open post on Instagram
+                        </a>
+                        <p className="mt-2 text-sm text-muted">
+                          Shared by Super Joey Foundation HQ.
+                        </p>
+                      </div>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section className={recentEvents.length > 0 ? "mt-14" : undefined}>
           <h2 className="font-serif text-3xl text-navy">Upcoming</h2>
           {upcoming.length === 0 ? (
             <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">

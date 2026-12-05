@@ -126,16 +126,27 @@ export type UpcomingEvent = {
   photo?: string;
 };
 
-/** Confirmed future dates only. Leave this empty when nothing is scheduled yet. */
-export const upcoming: UpcomingEvent[] = [
+export type RecentEvent = {
+  title: string;
+  when: string;
+  where: string;
+  detail: string;
+  instagramPostId?: string;
+};
+
+export const recentEvents: RecentEvent[] = [
   {
     title: "Thanksgiving Serve with Love",
-    when: "November 25, 2026",
+    when: "Completed · November 25, 2026",
     where: "Ronald McDonald House Philadelphia",
-    detail: "Join us for Thanksgiving Serve with Love.",
-    photo: "/photo/SuperJoey-serverforlove.jpg",
+    detail:
+      "Thank you to everyone who joined us for Thanksgiving dinner at Ronald McDonald House Philadelphia.",
+    instagramPostId: "DgakFRLyzDG",
   },
 ];
+
+/** Confirmed future dates only. Leave this empty when nothing is scheduled yet. */
+export const upcoming: UpcomingEvent[] = [];
 
 export type PastEdition = {
   year: string;
