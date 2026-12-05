@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExpandableImage } from "@/components/ExpandableImage";
+import { InstagramReelButton } from "@/components/InstagramReelButton";
 import { PageIntro } from "@/components/PageIntro";
 import { activities, recentEvents, upcoming, videos } from "@/lib/content";
 import { VideoGrid } from "@/components/VideoCard";
@@ -25,8 +26,8 @@ export default function EventsPage() {
         <p>
           The yearly calendar is Serve with Love, the Charity Tennis Tournament,
           the Charity Concert, the July 4th Charity Sale, and Father’s Day Team
-          Building. Our latest event appears first, followed by upcoming dates
-          and videos from the chapter.
+          Building. Our latest event appears first. Browse upcoming dates,
+          yearly activities, and chapter videos below.
         </p>
       </PageIntro>
 
@@ -40,18 +41,16 @@ export default function EventsPage() {
                   key={`${event.title}-${event.when}`}
                   className="overflow-hidden rounded-3xl border border-line bg-card"
                 >
-                  {event.instagramPostId ? (
-                    <div className="aspect-[9/16] bg-navy">
-                      <iframe
-                        className="h-full w-full border-0"
-                        src={`https://www.instagram.com/p/${event.instagramPostId}/embed/`}
-                        title={`${event.title} video from Super Joey Foundation HQ on Instagram`}
-                        loading="lazy"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allow="encrypted-media; picture-in-picture; web-share"
-                        allowFullScreen
+                  {event.photo ? (
+                    <figure className="overflow-hidden border-b border-line bg-[#edf3f8]">
+                      <ExpandableImage
+                        src={event.photo}
+                        alt={event.photoAlt ?? event.title}
+                        title={event.title}
+                        imageClassName="h-auto max-h-[28rem] w-full object-contain"
+                        buttonClassName="block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-ribbon"
                       />
-                    </div>
+                    </figure>
                   ) : null}
                   <div className="p-6">
                     <p className="text-sm font-semibold text-gold-deep">{event.when}</p>
@@ -60,16 +59,12 @@ export default function EventsPage() {
                     <p className="mt-3 leading-7 text-muted">{event.detail}</p>
                     {event.instagramPostId ? (
                       <div className="mt-4">
-                        <a
-                          className="font-semibold text-gold-deep underline decoration-ribbon underline-offset-4"
-                          href={`https://www.instagram.com/p/${event.instagramPostId}/`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Open post on Instagram
-                        </a>
+                        <InstagramReelButton
+                          postId={event.instagramPostId}
+                          title={event.title}
+                        />
                         <p className="mt-2 text-sm text-muted">
-                          Shared by Super Joey Foundation HQ.
+                          Posted by Super Joey Foundation HQ on Instagram.
                         </p>
                       </div>
                     ) : null}

@@ -131,6 +131,8 @@ export type RecentEvent = {
   when: string;
   where: string;
   detail: string;
+  photo?: string;
+  photoAlt?: string;
   instagramPostId?: string;
 };
 
@@ -141,6 +143,9 @@ export const recentEvents: RecentEvent[] = [
     where: "Ronald McDonald House Philadelphia",
     detail:
       "Thank you to everyone who joined us for Thanksgiving dinner at Ronald McDonald House Philadelphia.",
+    photo: "/photo/MealOfLove2026.jpg",
+    photoAlt:
+      "Super Joey Foundation Team Philadelphia volunteers at the 2026 Meal of Love.",
     instagramPostId: "DgakFRLyzDG",
   },
 ];
