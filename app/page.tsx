@@ -29,6 +29,7 @@ export default function HomePage() {
     return getYear(b.year) - getYear(a.year);
   });
   const featuredVideos = [
+    videos.find((video) => video.id === "iUKbZ0YTmCs"),
     videos.find(
       (video) => video.title === "2026 The 6th Annual Super Joey Charity Tennis Tournament",
     ),

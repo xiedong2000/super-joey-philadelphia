@@ -1,6 +1,12 @@
 import type { ChapterVideo } from "@/lib/content";
 
-export function VideoCard({ video }: { video: ChapterVideo }) {
+export function VideoCard({
+  video,
+  showCaption = true,
+}: {
+  video: ChapterVideo;
+  showCaption?: boolean;
+}) {
   return (
     <figure className={video.short ? "mx-auto w-full max-w-xs" : "w-full"}>
       <div className={video.short ? "aspect-[9/16] bg-navy" : "aspect-video bg-navy"}>
@@ -14,14 +20,16 @@ export function VideoCard({ video }: { video: ChapterVideo }) {
           allowFullScreen
         />
       </div>
-      <figcaption className="mt-3">
-        {video.year ? (
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">
-            {video.year}
-          </p>
-        ) : null}
-        <p className="font-serif text-2xl leading-tight text-navy">{video.title}</p>
-      </figcaption>
+      {showCaption ? (
+        <figcaption className="mt-3">
+          {video.year ? (
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">
+              {video.year}
+            </p>
+          ) : null}
+          <p className="font-serif text-2xl leading-tight text-navy">{video.title}</p>
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

@@ -133,7 +133,7 @@ export type RecentEvent = {
   detail: string;
   photo?: string;
   photoAlt?: string;
-  instagramPostId?: string;
+  youtubeVideoId?: string;
 };
 
 export const recentEvents: RecentEvent[] = [
@@ -146,7 +146,7 @@ export const recentEvents: RecentEvent[] = [
     photo: "/photo/MealOfLove2026.jpg",
     photoAlt:
       "Super Joey Foundation Team Philadelphia volunteers at the 2026 Meal of Love.",
-    instagramPostId: "DgakFRLyzDG",
+    youtubeVideoId: "iUKbZ0YTmCs",
   },
 ];
 
@@ -171,6 +171,13 @@ export type ChapterVideo = {
 };
 
 export const videos: ChapterVideo[] = [
+  {
+    id: "iUKbZ0YTmCs",
+    title: "2026 Thanksgiving Serve with Love at Ronald McDonald House Philadelphia",
+    year: "2026",
+    activity: "serve-for-love",
+    short: true,
+  },
   {
     id: "mkt-2DY0yuM",
     title: "2022 Super Joey Foundation Meal of Love at McDonald House",

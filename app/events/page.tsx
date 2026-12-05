@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExpandableImage } from "@/components/ExpandableImage";
-import { InstagramReelButton } from "@/components/InstagramReelButton";
 import { PageIntro } from "@/components/PageIntro";
 import { activities, recentEvents, upcoming, videos } from "@/lib/content";
-import { VideoGrid } from "@/components/VideoCard";
+import { VideoCard, VideoGrid } from "@/components/VideoCard";
 
 export const metadata: Metadata = {
   title: "Activities",
@@ -19,6 +18,10 @@ export default function EventsPage() {
   });
   const fullWidthVideos = sortedVideos.filter((video) => !video.short);
   const shortVideos = sortedVideos.filter((video) => video.short);
+  const recentEventsWithVideos = recentEvents.map((event) => ({
+    event,
+    video: videos.find((video) => video.id === event.youtubeVideoId),
+  }));
 
   return (
     <>
@@ -36,7 +39,7 @@ export default function EventsPage() {
           <section>
             <h2 className="font-serif text-3xl text-navy">Recently completed</h2>
             <ul className="mt-6 grid gap-4 md:grid-cols-3">
-              {recentEvents.map((event) => (
+              {recentEventsWithVideos.map(({ event, video }) => (
                 <li
                   key={`${event.title}-${event.when}`}
                   className="overflow-hidden rounded-3xl border border-line bg-card"
@@ -57,15 +60,9 @@ export default function EventsPage() {
                     <h3 className="mt-2 font-serif text-2xl text-navy">{event.title}</h3>
                     <p className="mt-2 text-sm font-semibold text-navy">{event.where}</p>
                     <p className="mt-3 leading-7 text-muted">{event.detail}</p>
-                    {event.instagramPostId ? (
+                    {video ? (
                       <div className="mt-4">
-                        <InstagramReelButton
-                          postId={event.instagramPostId}
-                          title={event.title}
-                        />
-                        <p className="mt-2 text-sm text-muted">
-                          Posted by Super Joey Foundation HQ on Instagram.
-                        </p>
+                        <VideoCard video={video} showCaption={false} />
                       </div>
                     ) : null}
                   </div>
