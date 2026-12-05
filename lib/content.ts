@@ -143,9 +143,6 @@ export const recentEvents: RecentEvent[] = [
     where: "Ronald McDonald House Philadelphia",
     detail:
       "Thank you to everyone who joined us for Thanksgiving dinner at Ronald McDonald House Philadelphia.",
-    photo: "/photo/MealOfLove2026.jpg",
-    photoAlt:
-      "Super Joey Foundation Team Philadelphia volunteers at the 2026 Meal of Love.",
     youtubeVideoId: "iUKbZ0YTmCs",
   },
 ];
